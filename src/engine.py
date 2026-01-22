@@ -31,6 +31,15 @@ class KMeansEngine:
         self.centroids = None
         self.labels = None
 
+    def predict(self, X):
+        """
+        Assigns new pixels to the nearest centroids found during fit.
+        """
+        X = X.astype(np.float32)
+        # We run the distance calculation just ONCE, not 50 times
+        distances = compute_distances_optimized(X, self.centroids)
+        return np.argmin(distances, axis=1)
+
     def fit(self, X):
         # Convert to float32 for faster processing
         X = X.astype(np.float32)

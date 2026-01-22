@@ -18,27 +18,38 @@ k_colors = st.sidebar.slider("Number of Colors (K)", min_value=2, max_value=32, 
 max_iters = st.sidebar.slider("Max Iterations", 10, 100, 50)
 
 def process_image(image_file, k, iters):
-    # Load and preprocess
-    img = Image.open(image_file)
-    img = img.convert('RGB')
+    # 1. Load Full Image
+    img = Image.open(uploaded_file).convert('RGB')
     img_np = np.array(img)
-    original_shape = img_np.shape
     
-    # Flatten: (H, W, 3) -> (N, 3)
-    pixel_data = img_np.reshape(-1, 3) / 255.0
+    # 2. Create a Small Version for Training (The Speed Trick)
+    # Resize to 200px width, keeping aspect ratio
+    basewidth = 200
+    wpercent = (basewidth / float(img.size[0]))
+    hsize = int((float(img.size[1]) * float(wpercent)))
+    img_small = img.resize((basewidth, hsize), Image.Resampling.BILINEAR)
     
-    # Run Engine
-    engine = KMeansEngine(k=k, max_iters=iters)
+    # Flatten both
+    full_pixels = img_np.reshape(-1, 3) / 255.0
+    small_pixels = np.array(img_small).reshape(-1, 3) / 255.0
     
+    # 3. Train on SMALL image (Super fast)
+    st.write(f"Training on {small_pixels.shape[0]} pixels...")
+    engine = KMeansEngine(k=k_colors, max_iters=max_iters)
     start_time = time.time()
-    centroids, labels = engine.fit(pixel_data)
+    
+    # Fit only on the thumbnail
+    engine.fit(small_pixels)
+    
+    # 4. Predict on FULL image (Happens once)
+    full_labels = engine.predict(full_pixels)
+    
     end_time = time.time()
     
-    # Reconstruct
-    quantized_pixels = centroids[labels]
-    quantized_img = quantized_pixels.reshape(original_shape)
-    
-    # Convert back to uint8 for display
+    # 5. Reconstruct
+    centroids = engine.centroids
+    quantized_pixels = centroids[full_labels]
+    quantized_img = quantized_pixels.reshape(img_np.shape)
     quantized_img_uint8 = (quantized_img * 255).astype(np.uint8)
     
     return img_np, quantized_img_uint8, centroids, (end_time - start_time)
