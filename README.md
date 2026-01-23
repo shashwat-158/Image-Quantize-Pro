@@ -57,7 +57,7 @@ The repository includes a Jupyter Notebook (`analysis.ipynb`) containing rigorou
 | NumPy (Vectorized) | 0.0328 s | ~29x |
 | Numba (JIT) | 0.0033 s | ~287x |
 
-    **Result** Comparisons demonstrate how memory layout and broadcasting (NumPy) versus JIT compilation (Numba) impact execution time on high-dimensional image data. The Numba-optimized engine is 287x faster than the standard iterative Python implementation.
+* **Result** Comparisons demonstrate how memory layout and broadcasting (NumPy) versus JIT compilation (Numba) impact execution time on high-dimensional image data. The Numba-optimized engine is 287x faster than the standard iterative Python implementation.
 * **Optimization:** Includes an "Elbow Method" analysis to mathematically determine the optimal number of clusters ($K$) for minimal quantization error. (Note: Optimal K is determined where the inertia curve bends)
 
 ## 📦 Installation & Usage
@@ -66,20 +66,30 @@ The repository includes a Jupyter Notebook (`analysis.ipynb`) containing rigorou
 This ensures the environment is identical to production.
 * **1. Build the Container:**
     ```bash
-    docker build -t quantize-pro .```
+    docker build -t quantize-pro .
+    ```
 * **2. Run the App:**
     ```bash
-    docker run -p 8501:8501 quantize-pro```
+    docker run -p 8501:8501 quantize-pro
+    ```
 * **3. Access:** Open http://localhost:8501 in your browser.
 
 **Option 2: Run Locally**
 * **1. Clone the Repo:**
     ```bash
     git clone [https://github.com/shashwat-158/Image-Quantize-Pro.git](https://github.com/shashwat-158/Image-Quantize-Pro.git)
-    cd Image-Quantize-Pro```
+    cd Image-Quantize-Pro
+    ```
 * **2. Install Dependencies:**
     ```bash
-    pip install -r requirements.txt```
+    pip install -r requirements.txt
+    ```
 * **3. Launch Streamlit:**
     ```bash
-    streamlit run app.py```
+    streamlit run app.py
+    ```
+
+## 📜 License
+MIT License
+
+Copyright (c) 2026 SHASHWAT NARAYAN
