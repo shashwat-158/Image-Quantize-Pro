@@ -42,6 +42,7 @@ def compute_distances_optimized(X, centroids):
     distances = np.zeros((n_samples, n_clusters))
     # ... (optimized logic)
     return distances
+```
 
 ## 🔬 Computational Analysis
 
