@@ -13,7 +13,7 @@ Unlike standard libraries, this engine implements the clustering logic from scra
 
 ## 🚀 Key Features
 
-* **High-Performance Engine:** Custom K-Means implementation optimized with `numba.jit(nopython=True)`, achieving **50x-100x speedup** over standard Python loops.
+* **High-Performance Engine:** Custom K-Means implementation optimized with `numba.jit(nopython=True)`, achieving **100x-250x+ speedup** over standard Python loops.
 * **Palette Extraction:** Automatically extracts dominant hex codes for design workflows.
 * **Real-Time Benchmarking:** Live display of processing time and compression ratios.
 * **Interactive UI:** Full-stack web application built with Streamlit.
@@ -57,7 +57,7 @@ The repository includes a Jupyter Notebook (`analysis.ipynb`) containing rigorou
 | NumPy (Vectorized) | 0.0328 s | ~29x |
 | Numba (JIT) | 0.0033 s | ~287x |
 
-* **Result** Comparisons demonstrate how memory layout and broadcasting (NumPy) versus JIT compilation (Numba) impact execution time on high-dimensional image data. The Numba-optimized engine is 287x faster than the standard iterative Python implementation.
+* **Result** Comparisons demonstrate how memory layout and broadcasting (NumPy) versus JIT compilation (Numba) impact execution time on high-dimensional image data. The Numba-optimized engine is **287x faster** than the standard iterative Python implementation.
 * **Optimization:** Includes an "Elbow Method" analysis to mathematically determine the optimal number of clusters ($K$) for minimal quantization error. (Note: Optimal K is determined where the inertia curve bends)
 
 ## 📦 Installation & Usage
